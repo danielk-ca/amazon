@@ -410,6 +410,16 @@ summary img {
             </div>
         </details>
 
+        <!-- Canadian Tire Section -->
+        <details id="section21" class="hidden">
+            <summary>
+                <img src="images/canadiantire-ca.png" style="height:26px;" alt="Canadian Tire">
+            </summary>
+            <div class="details-info">
+                <div class="links-section" id="canadiantirecaLinksSection"></div>
+            </div>
+        </details>
+
         <!-- RONA Section -->
         <details id="section18" class="hidden">
             <summary>
@@ -551,12 +561,12 @@ textInput.addEventListener('keypress', function(event) {
 });
 
 // Add accordion toggle functionality
-for (let i = 1; i <= 20; i++) {
+for (let i = 1; i <= 21; i++) {
     const section = document.getElementById(`section${i}`);
     section.addEventListener('toggle', function(event) {
         if (this.open) {
             // Close all other sections
-            for (let j = 1; j <= 20; j++) {
+            for (let j = 1; j <= 21; j++) {
                 if (i !== j) {
                     document.getElementById(`section${j}`).removeAttribute('open');
                 }
@@ -572,7 +582,7 @@ function handleSearch() {
     const queryString = encodeURIComponent(query);
     
     // Show all sections
-    for (let i = 1; i <= 20; i++) {
+    for (let i = 1; i <= 21; i++) {
         document.getElementById(`section${i}`).classList.remove('hidden');
     }
     
@@ -585,6 +595,7 @@ function handleSearch() {
     populateEmpire(queryString);
     populateCostcoCA(queryString);
     populateHomeDepotCA(queryString);
+    populateCanadianTire(queryString);
     populateRona(queryString);
     populateHomeHardware(queryString);
     populatePrincessAuto(queryString);
@@ -603,7 +614,7 @@ function handleClear() {
     textInput.value = '';
     
     // Hide and collapse all sections
-    for (let i = 1; i <= 20; i++) {
+    for (let i = 1; i <= 21; i++) {
         const section = document.getElementById(`section${i}`);
         section.classList.add('hidden');
         section.removeAttribute('open');
@@ -736,6 +747,17 @@ function populateHomeDepotCA(q) {
         <a href='https://www.homedepot.ca/search?q=${q}' target='_blank'>Open Home Depot Canada with Search Query</a><br><br>
         <img src="images/searchicon.png" style="height:20px;"><br>
         <a href='https://www.google.com/search?q=site:homedepot.ca+${q}' target='_blank'>Open Google with Search Query</a>
+        `;
+}
+
+function populateCanadianTire(q) {
+    const section = document.getElementById('canadiantirecaLinksSection');
+    section.innerHTML = `
+        <a href="https://www.canadiantire.ca/en/store-details/on/barrie-on-6.html" target="_blank"><img src="images/canadiantire.png" style="height:26px;"></a></br><br>
+        <img src="images/searchicon.png" style="height:20px;"><br>
+        <a href='https://www.canadiantire.ca/en/search-results.html?q=${q}' target='_blank'>Open Canadian Tire with Search Query</a><br><br>
+        <img src="images/searchicon.png" style="height:20px;"><br>
+        <a href='https://www.google.com/search?q=site:canadiantire.ca+${q}' target='_blank'>Open Google with Search Query</a>
         `;
 }
 
